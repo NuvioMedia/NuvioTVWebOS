@@ -21,9 +21,9 @@
         "rootRequired": false,
         "ipkUrl": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.5.4/NuvioTV-webOS-1.5.4.ipk",
         "ipkHash": {
-          "sha256": "cad418f3085b9d8b588ab5a14a31fd5a74a2be68594a01cd93aa1d287f3a5306"
+          "sha256": "63bb08168ffcb01217b552dfbaa4055492807b5e1f811dbb6113678f4ae9ca7f"
         },
-        "ipkSize": 8575642
+        "ipkSize": 8575640
       },
       "pool": "main",
       "shortDescription": "Locally packaged LG webOS build for Nuvio TV."
