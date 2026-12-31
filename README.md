@@ -1,18 +1,20 @@
 <div align="center">
 
-  <img src="icon.png" alt="Nuvio TV" width="160" />
+  <img src="https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/main/assets/brand/app_logo_wordmark.png" alt="Nuvio" width="300" />
 
-  # Nuvio TV repository for Homebrew Channel
+  <p>
+    The Homebrew Channel repository for Nuvio TV on LG webOS.
+    <br />
+    Add it once on the TV to install Nuvio TV and get new versions.
+  </p>
+
+  [Website](https://nuvio.tv) · [Nuvio TV](https://github.com/NuvioMedia/NuvioTVSmart) · [GitHub releases](https://github.com/NuvioMedia/NuvioTVSmart/releases/latest) · [Support Nuvio](https://nuvio.tv/support)
 
 </div>
 
-This repository lets [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel) install and update **Nuvio TV** on LG webOS TVs. It only holds the package list, `webosbrew/apps.json`.
+## Get Nuvio TV
 
-The app, its source code and all downloads are in [NuvioTVSmart](https://github.com/NuvioMedia/NuvioTVSmart).
-
-## Install
-
-1. On the TV, open **Homebrew Channel** and go to **Settings**.
+1. On the TV, open [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel) and go to **Settings**.
 2. Choose **Add repository** and enter:
 
    ```text
@@ -23,18 +25,18 @@ The app, its source code and all downloads are in [NuvioTVSmart](https://github.
 
 New versions appear here within a few hours of each release.
 
-## Full HD and HD TVs
+### Full HD and HD TVs
 
-This list offers the package for 4K and 8K TVs. On Full HD and HD TVs it fills only part of the screen: install `NuvioTV-webOS-FullHD-<version>.ipk` from the [latest release](https://github.com/NuvioMedia/NuvioTVSmart/releases/latest) with Nuvio TV Installer instead.
+This repository offers the package for 4K and 8K TVs. On Full HD and HD TVs it fills only part of the screen: install `NuvioTV-webOS-FullHD-<version>.ipk` from the [latest release](https://github.com/NuvioMedia/NuvioTVSmart/releases/latest) with Nuvio TV Installer instead.
 
-## Without Homebrew Channel
+### Without Homebrew Channel
 
-Use [Nuvio TV Installer](https://github.com/NuvioMedia/NuvioTVSmart/releases/latest) from a computer or phone. The steps are in the [NuvioTVSmart README](https://github.com/NuvioMedia/NuvioTVSmart#lg-webos).
+Use [Nuvio TV Installer](https://github.com/NuvioMedia/NuvioTVSmart/releases/latest) from a computer or phone and follow the [LG webOS steps](https://github.com/NuvioMedia/NuvioTVSmart#lg-webos).
 
-## Problems
+## Source code
 
-Report them in [NuvioTVSmart](https://github.com/NuvioMedia/NuvioTVSmart/issues).
+This repository only holds the package list, `webosbrew/apps.json`. The source code and [issues](https://github.com/NuvioMedia/NuvioTVSmart/issues) are in [NuvioTVSmart](https://github.com/NuvioMedia/NuvioTVSmart).
 
-## Legal
+## License
 
-Nuvio TV plays media from extensions and sources added by the user, for content the user owns or is authorized to access. It does not host, store or distribute any media, and it is not affiliated with third-party extensions, catalogs or content providers. See also the [Nuvio terms](https://nuvio.tv/terms).
+[GNU General Public License v3.0](https://github.com/NuvioMedia/NuvioTVSmart/blob/main/LICENSE)
