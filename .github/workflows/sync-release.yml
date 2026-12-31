@@ -1,0 +1,58 @@
+name: Sync webOS Release
+
+# The latest stable NuvioTVSmart release reaches the Homebrew repository within the hour.
+# This repository updates itself, so no personal token is needed.
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: webos-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_REPO: NuvioMedia/NuvioTVSmart
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update webosbrew/apps.json
+        id: update
+        run: |
+          gh release view --repo "$SOURCE_REPO" --json tagName,assets > "$RUNNER_TEMP/release.json"
+          tag="$(jq -r .tagName "$RUNNER_TEMP/release.json")"
+          asset="$(jq -c --arg name "NuvioTV-webOS-$tag.ipk" '.assets[] | select(.name == $name)' "$RUNNER_TEMP/release.json")"
+          if [[ -z "$asset" ]]; then
+            echo "The webOS package of $tag is not attached yet."
+            exit 0
+          fi
+          sha256="$(jq -r '.digest // "" | ltrimstr("sha256:")' <<< "$asset")"
+          size="$(jq -r .size <<< "$asset")"
+          [[ "$sha256" =~ ^[0-9a-f]{64}$ && "$size" =~ ^[1-9][0-9]*$ ]]
+          jq --arg version "${tag#v}" --arg sha256 "$sha256" --argjson size "$size" \
+            --arg url "https://github.com/$SOURCE_REPO/releases/download/$tag/NuvioTV-webOS-$tag.ipk" \
+            '.packages[0].manifest |= (.version = $version | .ipkUrl = $url | .ipkHash.sha256 = $sha256 | .ipkSize = $size)' \
+            webosbrew/apps.json > "$RUNNER_TEMP/apps.json"
+          mv "$RUNNER_TEMP/apps.json" webosbrew/apps.json
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Commit the new version
+        if: steps.update.outputs.tag != ''
+        env:
+          TAG: ${{ steps.update.outputs.tag }}
+        run: |
+          if git diff --quiet; then
+            echo "Already on $TAG."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update webOS repository metadata for $TAG"
+          git push
