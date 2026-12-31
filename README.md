@@ -37,4 +37,4 @@ Report them in [NuvioTVSmart](https://github.com/NuvioMedia/NuvioTVSmart/issues)
 
 ## Legal
 
-Nuvio TV plays media from extensions and sources added by the user, for content the user owns or is authorized to access. It does not host, store or distribute any media, and it is not affiliated with third-party extensions, catalogs or content providers. The full notice is in the [NuvioTVSmart README](https://github.com/NuvioMedia/NuvioTVSmart#readme).
+Nuvio TV plays media from extensions and sources added by the user, for content the user owns or is authorized to access. It does not host, store or distribute any media, and it is not affiliated with third-party extensions, catalogs or content providers. See also the [Nuvio terms](https://nuvio.tv/terms).
